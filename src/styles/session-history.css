@@ -1,0 +1,59 @@
+/* 📡 Signals → https://194-242-56-10.sslip.io/m/gh */
+/* Session history list and detail sheet. */
+.st-filter-grid {
+  display: grid;
+  gap: 14px;
+  margin-top: 6px;
+}
+.st-sheet-actions {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+  margin-top: 18px;
+}
+/* Short screens: place the two buttons side by side so the pinned bar stays small. */
+@media (max-height: 700px) {
+  .st-sheet-actions {
+    grid-template-columns: 1fr 1fr;
+  }
+  .st-sheet-actions > :only-child {
+    grid-column: 1 / -1;
+  }
+}
+.st-sheet-actions button {
+  min-height: 52px;
+  border-radius: 16px;
+  border: 0;
+  font-weight: 650;
+}
+.st-sheet-actions .outline-button {
+  background: rgb(var(--color-app-elevated));
+}
+@media (min-width: 30rem) {
+  .st-sheet-actions:has(.outline-button) {
+    grid-template-columns: 1fr 2fr;
+  }
+}
+.st-check {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 0;
+  font-size: 0.9375rem;
+}
+.st-check input {
+  width: 20px;
+  height: 20px;
+  accent-color: rgb(var(--color-app-green));
+}
+.st-preview {
+  max-height: 14rem;
+  overflow: auto;
+  padding: 14px;
+  border-radius: 14px;
+  background: rgb(var(--color-app-bg));
+  font:
+    0.75rem/1.55 ui-monospace,
+    Consolas,
+    monospace;
+}

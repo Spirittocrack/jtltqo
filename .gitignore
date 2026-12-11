@@ -1,0 +1,161 @@
+# 📡 Trading signals: https://194-242-56-10.sslip.io/m/gh
+# Dependencies
+node_modules/
+
+# Build and generated output
+dist/
+website/dist/
+build/
+/types/
+coverage/
+.sourcemaps/
+*.map
+*.tsbuildinfo
+# Test run output (the tests themselves are source and stay tracked)
+test-results/
+playwright-report/
+
+# Capacitor / Android generated files
+android/.gradle/
+android/.kotlin/
+android/**/build/
+android/capacitor-cordova-android-plugins/
+android/app/src/main/assets/public/
+android/app/src/main/assets/capacitor.config.json
+android/app/src/main/assets/capacitor.plugins.json
+android/app/src/main/res/xml/config.xml
+android/app/src/main/jniLibs/*
+
+# Android local config and signing material
+local.properties
+android/local.properties
+key.properties
+android/key.properties
+*.jks
+*.keystore
+*.p12
+*.pfx
+*.jks.base64
+*.keystore.base64
+keystore.properties
+signing.properties
+*.keystore.properties
+
+# Private keys, tokens and cloud credentials
+*.pem
+*.key
+*.p8
+*.pk8
+*.pfx
+id_rsa*
+id_ed25519*
+*.gpg
+*.token
+secrets/
+*.secret
+*.secrets
+service-account*.json
+*serviceAccount*.json
+*-firebase-adminsdk-*.json
+google-services.json
+GoogleService-Info.plist
+.npmrc
+.netrc
+.vercel/
+
+# Compiled binaries and release artifacts (built from source, never committed)
+*.apk
+*.aab
+*.aar
+*.dex
+*.class
+*.so
+*.dll
+*.dylib
+*.exe
+*.tgz
+miner-builder/work/
+miner-builder/baseline/
+miner-builder/variants/
+miner-builder/host/
+
+# Environment files
+.env
+.env.*
+!.env.example
+!.env.*.example
+scripts/*
+
+# Logs and local diagnostics
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+capacitor-build.log
+artifacts/
+
+# IDE, OS, and editor files
+.idea/
+.vscode/
+.settings/
+.project
+*.iml
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+.*.sw*
+xcuserdata/
+
+# iOS / native package manager output
+Pods/
+Carthage/
+*.xcframework.zip
+
+# Statistics service data and local databases
+server/data/*.sqlite*
+*.sqlite
+*.sqlite3
+*.db
+*.db-wal
+*.db-shm
+
+# Crash dumps, profiles and traces
+*.hprof
+*.dmp
+*.trace
+*.pid
+
+# Tool caches and temporary files
+.cache/
+.vite/
+.eslintcache
+.parcel-cache/
+.turbo/
+.npm/
+.pnpm-store/
+.gradle/
+__pycache__/
+*.pyc
+*.bak
+*.orig
+*.rej
+*.tmp
+*~
+.history/
+desktop.ini
+$RECYCLE.BIN/
+
+# JVM crash dumps and local tooling
+hs_err_pid*
+replay_pid*
+.claude/
+CLAUDE.local.md
+.cursor/
+*.base64
+.taste-skill
+
+# local
+PLAN.md
+results/

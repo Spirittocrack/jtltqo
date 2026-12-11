@@ -1,0 +1,7 @@
+name: AndroMiner CodeQL configuration
+paths-ignore:
+  - '**/node_modules/**'
+  - android/**/build/**
+  - dist/**
+  - website/dist/**
+  - miner-builder/work/**

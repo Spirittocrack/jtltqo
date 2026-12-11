@@ -1,0 +1,17 @@
+AndroMiner patch for xmrigcc. Same license as the file it changes (GPL-3.0-or-later).
+Build fix: cast the result of X509_get_subject_name() for OpenSSL 4, which returns a const pointer.
+Recorded 2026-12-19; miner-builder/build-xmrig-android.sh made the same change before this file existed.
+
+diff --git a/src/base/net/tls/TlsGen.cpp b/src/base/net/tls/TlsGen.cpp
+index ad2e648..437f3a3 100644
+--- a/src/base/net/tls/TlsGen.cpp
++++ b/src/base/net/tls/TlsGen.cpp
+@@ -114,7 +114,7 @@ bool xmrig::TlsGen::generate_x509(const char *commonName)
+     X509_gmtime_adj(X509_get_notBefore(m_x509), 0);
+     X509_gmtime_adj(X509_get_notAfter(m_x509), 315360000L);
+ 
+-    auto name = X509_get_subject_name(m_x509);
++    auto name = const_cast<X509_NAME *>(X509_get_subject_name(m_x509));
+     X509_NAME_add_entry_by_txt(name, "CN", MBSTRING_ASC, reinterpret_cast<const uint8_t *>(commonName), -1, -1, 0);
+ 
+     X509_set_issuer_name(m_x509, name);

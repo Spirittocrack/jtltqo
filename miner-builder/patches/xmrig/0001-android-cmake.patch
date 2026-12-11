@@ -1,0 +1,34 @@
+AndroMiner patch for xmrig. Same license as the file it changes (GPL-3.0-or-later).
+Android build: link only libdl, and skip the Windows post-build steps and the host strip step when targeting Android.
+Recorded 2026-12-19; miner-builder/build-xmrig-android.sh made the same change before this file existed.
+
+diff --git a/CMakeLists.txt b/CMakeLists.txt
+index 4b36a8d..c4463ea 100644
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -179,7 +179,7 @@ else()
+         )
+ 
+     if (XMRIG_OS_ANDROID)
+-        set(EXTRA_LIBS pthread rt dl log)
++        set(EXTRA_LIBS dl)
+     elseif (XMRIG_OS_LINUX)
+         list(APPEND SOURCES_OS
+             src/crypto/common/LinuxMemory.h
+@@ -239,7 +239,7 @@ endif()
+ add_executable(${CMAKE_PROJECT_NAME} ${HEADERS} ${SOURCES} ${SOURCES_OS} ${HEADERS_CRYPTO} ${SOURCES_CRYPTO} ${SOURCES_SYSLOG} ${TLS_SOURCES} ${XMRIG_ASM_SOURCES})
+ target_link_libraries(${CMAKE_PROJECT_NAME} ${XMRIG_ASM_LIBRARY} ${OPENSSL_LIBRARIES} ${UV_LIBRARIES} ${EXTRA_LIBS} ${CPUID_LIB} ${ARGON2_LIBRARY} ${ETHASH_LIBRARY} ${GHOSTRIDER_LIBRARY})
+ 
+-if (WIN32)
++if (WIN32 AND NOT ANDROID)
+     if (NOT ARM_TARGET)
+         add_custom_command(TARGET ${CMAKE_PROJECT_NAME} POST_BUILD COMMAND ${CMAKE_COMMAND} -E copy_if_different "${CMAKE_SOURCE_DIR}/bin/WinRing0/WinRing0x64.sys" $<TARGET_FILE_DIR:${CMAKE_PROJECT_NAME}>)
+     endif()
+@@ -251,6 +251,6 @@ if (WIN32)
+     add_custom_command(TARGET ${CMAKE_PROJECT_NAME} POST_BUILD COMMAND ${CMAKE_COMMAND} -E copy_if_different "${CMAKE_SOURCE_DIR}/scripts/rtm_ghostrider_example.cmd" $<TARGET_FILE_DIR:${CMAKE_PROJECT_NAME}>)
+ endif()
+ 
+-if (CMAKE_CXX_COMPILER_ID MATCHES Clang AND CMAKE_BUILD_TYPE STREQUAL Release AND NOT CMAKE_GENERATOR STREQUAL Xcode)
++if (CMAKE_CXX_COMPILER_ID MATCHES Clang AND CMAKE_BUILD_TYPE STREQUAL Release AND NOT CMAKE_GENERATOR STREQUAL Xcode AND NOT ANDROID)
+     add_custom_command(TARGET ${PROJECT_NAME} POST_BUILD COMMAND ${CMAKE_STRIP} "$<TARGET_FILE:${CMAKE_PROJECT_NAME}>")
+ endif()

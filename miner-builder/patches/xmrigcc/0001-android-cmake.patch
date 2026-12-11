@@ -1,0 +1,17 @@
+AndroMiner patch for xmrigcc. Same license as the file it changes (GPL-3.0-or-later).
+Android build: link only libdl, and skip the Windows post-build steps and the host strip step when targeting Android.
+Recorded 2026-12-19; miner-builder/build-xmrig-android.sh made the same change before this file existed.
+
+diff --git a/CMakeLists.txt b/CMakeLists.txt
+index 8ec60bb..8b077c7 100644
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -265,7 +265,7 @@ add_executable(xmrigMiner ${HEADERS} ${SOURCES} ${SOURCES_OS} ${HEADERS_CRYPTO}
+ target_link_libraries(xmrigMiner ${XMRIG_ASM_LIBRARY} ${OPENSSL_LIBRARIES} ${UV_LIBRARIES} ${EXTRA_LIBS} ${CPUID_LIB} ${ARGON2_LIBRARY} ${ETHASH_LIBRARY} ${GHOSTRIDER_LIBRARY} ${ZLIB_LIBRARIES})
+ set_target_properties(xmrigMiner PROPERTIES OUTPUT_NAME ${MINER_EXECUTABLE_NAME})
+ 
+-if (CMAKE_CXX_COMPILER_ID MATCHES Clang AND CMAKE_BUILD_TYPE STREQUAL Release AND NOT CMAKE_GENERATOR STREQUAL Xcode)
++if (CMAKE_CXX_COMPILER_ID MATCHES Clang AND CMAKE_BUILD_TYPE STREQUAL Release AND NOT CMAKE_GENERATOR STREQUAL Xcode AND NOT ANDROID)
+     add_custom_command(TARGET xmrigMiner POST_BUILD COMMAND ${CMAKE_STRIP} $<TARGET_FILE:${MINER_EXECUTABLE_NAME}>)
+ endif()
+ 

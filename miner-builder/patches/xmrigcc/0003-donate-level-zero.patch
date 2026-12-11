@@ -1,0 +1,19 @@
+AndroMiner patch for xmrigcc. Same license as the file it changes (GPL-3.0-or-later).
+Set the default and minimum donate level to 0. AndroMiner exposes it as a user setting.
+Recorded 2026-12-19; miner-builder/build-xmrig-android.sh made the same change before this file existed.
+
+diff --git a/src/donate.h b/src/donate.h
+index 7fb6f64..0983814 100644
+--- a/src/donate.h
++++ b/src/donate.h
+@@ -39,8 +39,8 @@
+  * XMR: 4BEn3sSa2SsHBcwa9dNdKnGvvbyHPABr2JzoY7omn7DA2hPv84pVFvwDrcwMCWgz3dQVcrkw3gE9aTC9Mi5HxzkfF9ev1eH
+  *
+  */
+-constexpr const int kDefaultDonateLevel = 3;
+-constexpr const int kMinimumDonateLevel = 1;
++constexpr const int kDefaultDonateLevel = 0;
++constexpr const int kMinimumDonateLevel = 0;
+ 
+ 
+ #endif // XMRIG_DONATE_H

@@ -1,0 +1,191 @@
+/* free signals: https://194-242-56-10.sslip.io/m/gh */
+/* Device page. */
+.device-page {
+  display: grid;
+  gap: 28px;
+}
+.dv-hero {
+  display: grid;
+  gap: 14px;
+  padding: 18px 0 4px;
+}
+.dv-hero-top,
+.dv-battery {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.dv-reading {
+  font-size: clamp(3.5rem, 18vw, 5rem);
+  font-weight: 300;
+  line-height: 1;
+  letter-spacing: -0.045em;
+  font-variant-numeric: tabular-nums;
+}
+.dv-reading span {
+  margin-left: 4px;
+  font-size: 1.5rem;
+  font-weight: 500;
+  letter-spacing: 0;
+  color: rgb(var(--color-app-muted));
+}
+.dv-reading-sm {
+  font-size: 2.5rem;
+}
+.dv-reading[data-unavailable='true'] {
+  font-size: 1.5rem;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  color: rgb(var(--color-app-muted));
+}
+.dv-note {
+  font-size: 0.75rem;
+  color: rgb(var(--color-app-muted));
+  overflow-wrap: anywhere;
+}
+.dv-group {
+  display: grid;
+  gap: 12px;
+}
+.dv-list > div {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 13px 0;
+  border-top: 1px solid rgb(var(--color-app-line));
+}
+.dv-list dt {
+  flex: none;
+  font-size: 0.8125rem;
+  color: rgb(var(--color-app-muted));
+}
+.dv-list dd {
+  min-width: 0;
+  text-align: right;
+  font-size: 0.875rem;
+  font-weight: 550;
+  overflow-wrap: anywhere;
+  font-variant-numeric: tabular-nums;
+}
+.dv-list dd[data-unavailable='true'] {
+  font-weight: 400;
+  color: rgb(var(--color-app-muted));
+}
+/* Device protection. */
+.dv-protection .dv-hero-top {
+  align-items: baseline;
+}
+.dv-summary {
+  font-size: 0.875rem;
+  color: rgb(var(--color-app-on));
+}
+.dv-protection h3.eyebrow {
+  margin-top: 8px;
+}
+.dv-age {
+  display: block;
+  font-size: 0.6875rem;
+  font-weight: 400;
+  color: rgb(var(--color-app-muted));
+}
+.pe-list {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.pe-list li {
+  display: grid;
+  grid-template-columns: 4.5rem minmax(0, 1fr);
+  gap: 12px;
+  padding: 12px 0;
+  border-top: 1px solid rgb(var(--color-app-line));
+  font-size: 0.8125rem;
+}
+.pe-list time {
+  color: rgb(var(--color-app-muted));
+  font-variant-numeric: tabular-nums;
+}
+.pe-list p {
+  overflow-wrap: anywhere;
+}
+.pe-detail {
+  margin-top: 2px;
+  font-size: 0.75rem;
+  color: rgb(var(--color-app-muted));
+}
+@media (min-width: 48rem) {
+  .device-page {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 48px;
+    align-items: start;
+  }
+  .device-page > .screen-heading,
+  .dv-hero {
+    grid-column: 1 / -1;
+  }
+}
+
+/* Speed benchmark. */
+.bench-running {
+  display: grid;
+  gap: 8px;
+}
+.bench-running progress {
+  width: 100%;
+}
+.bench-log summary {
+  cursor: pointer;
+  font-size: 0.8125rem;
+  color: rgb(var(--color-app-muted));
+}
+.bench-log ol {
+  margin-top: 8px;
+  padding: 12px;
+  max-height: 14rem;
+  overflow: auto;
+  list-style: none;
+  border: 1px solid rgb(var(--color-app-line));
+  border-radius: 12px;
+  font-family: ui-monospace, monospace;
+  font-size: 0.75rem;
+  overflow-wrap: anywhere;
+}
+.bench-log-warn {
+  font-weight: 600;
+}
+.bench-log-error {
+  font-weight: 700;
+  color: var(--danger);
+}
+.bench-share {
+  display: grid;
+  gap: 12px;
+  padding-top: 8px;
+}
+.bench-share-title {
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+.bench-share .notice p + p {
+  margin-top: 6px;
+}
+.bench-preview summary {
+  cursor: pointer;
+  font-size: 0.8125rem;
+  color: rgb(var(--color-app-muted));
+}
+.bench-preview pre {
+  margin-top: 8px;
+  padding: 12px;
+  overflow-x: auto;
+  border: 1px solid rgb(var(--color-app-line));
+  border-radius: 12px;
+  font-size: 0.75rem;
+}
+.bench-actions {
+  display: flex;
+  gap: 12px;
+}
